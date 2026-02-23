@@ -1,0 +1,31 @@
+<mvc:View
+ xmlns:mvc="sap.ui.core.mvc"
+ xmlns="sap.m"
+ controllerName="project1.controller.Detail">
+
+<Page
+ title="Product Detail"
+ showNavButton="true"
+ navButtonPress=".onBack">
+
+ <content>
+
+  <ObjectHeader
+   title="{ProductName}"
+   number="{Price}"
+   numberUnit="INR">
+
+   <attributes>
+    <ObjectAttribute
+     text="Product ID: {ProductID}" />
+    <ObjectAttribute
+     text="Quantity: {Quantity}" />
+   </attributes>
+
+  </ObjectHeader>
+
+ </content>
+
+</Page>
+
+</mvc:View>

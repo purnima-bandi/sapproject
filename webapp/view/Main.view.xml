@@ -1,0 +1,56 @@
+<mvc:View
+ xmlns:mvc="sap.ui.core.mvc"
+ xmlns="sap.m"
+ controllerName="project1.controller.Main">
+
+<Page title="Inventory Overview Dashboard">
+
+<headerContent>
+
+<Button
+ text="Stock Monitoring"
+ type="Transparent"
+ press=".onStockMonitoring"/>
+
+<Button
+ text="Vendor Profit/Loss"
+ type="Transparent"
+ press=".onVendorReport"/>
+
+</headerContent>
+
+<content>
+
+<VBox>
+
+<HBox>
+
+<Button text="Add Product" press=".onAddProduct"/>
+
+<Button text="Delete Product" press=".onDeleteProduct"/>
+
+</HBox>
+
+<List
+    id="productList"
+    items="{
+        path: '/Products'
+    }"
+    itemPress="onItemPress"
+    mode="None">
+
+    <StandardListItem
+        title="{ProductName}"
+        description="ID: {ProductID} | Qty: {Quantity} | Price: {Price}"
+        type="Active" />
+
+</List>
+
+
+</VBox>
+
+</content>
+
+</Page>
+
+</mvc:View>
