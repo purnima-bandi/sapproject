@@ -94,14 +94,14 @@
 
         {
   "name": "detail",
-  "pattern": "detail/{index}",
+  "pattern": "detail",
   "target": "detail"
 },
 
         {
-          "name": "vendorReport",
-          "pattern": "vendorReport",
-          "target": "vendorReport"
+          "name": "VendorReport",
+          "pattern": "VendorReport",
+          "target": "VendorReport"
         }
 
       ],
@@ -132,7 +132,7 @@
 
         },
 
-        "vendorReport": {
+        "VendorReport": {
 
           "id": "VendorReport",
 

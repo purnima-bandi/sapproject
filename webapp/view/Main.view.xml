@@ -1,56 +1,34 @@
 <mvc:View
- xmlns:mvc="sap.ui.core.mvc"
- xmlns="sap.m"
- controllerName="project1.controller.Main">
+    controllerName="project1.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
 
-<Page title="Inventory Overview Dashboard">
+    <Page title="Inventory Overview Dashboard">
 
-<headerContent>
+        <!-- Header Buttons -->
+        <headerContent>
+            <Button text="Stock Monitoring" press="onStockMonitoring"/>
+            <Button text="Vendor Profit/Loss" press="onVendorPL"/>
+        </headerContent>
 
-<Button
- text="Stock Monitoring"
- type="Transparent"
- press=".onStockMonitoring"/>
+        <content>
 
-<Button
- text="Vendor Profit/Loss"
- type="Transparent"
- press=".onVendorReport"/>
+            <!-- Add & Delete Buttons -->
+            <HBox class="sapUiSmallMargin">
+                <Button text="Add Product" type="Emphasized" press="onAddProduct"/>
+                <Button text="Delete Product" type="Negative" press="onDeleteProduct" class="sapUiTinyMarginBegin"/>
+            </HBox>
 
-</headerContent>
-
-<content>
-
-<VBox>
-
-<HBox>
-
-<Button text="Add Product" press=".onAddProduct"/>
-
-<Button text="Delete Product" press=".onDeleteProduct"/>
-
-</HBox>
-
-<List
-    id="productList"
-    items="{
-        path: '/Products'
-    }"
-    itemPress="onItemPress"
-    mode="None">
+            <!-- Product List -->
+            <List items="{/Products}" itemPress="onItemPress">
 
     <StandardListItem
         title="{ProductName}"
         description="ID: {ProductID} | Qty: {Quantity} | Price: {Price}"
-        type="Active" />
+        type="Navigation"/>
 
 </List>
 
-
-</VBox>
-
-</content>
-
-</Page>
-
+        </content>
+    </Page>
 </mvc:View>
